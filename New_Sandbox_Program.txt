@@ -1,0 +1,73 @@
+import random
+import tkinter as tk
+
+words = ["greed", "gluttony", "python", "code", "computer", "gui", "admin", "mystic", "creek", "life", "forgotten", "pizza", "death", "weirdcore", "backrooms", "liminalspace"]
+
+word = ""
+guessed = []
+tries = 6
+
+def display():
+    return " ".join([l if l in guessed else "_" for l in word])
+
+def guess():
+    global tries
+    l = entry.get().lower()
+    entry.delete(0, tk.END)
+
+    if l and l not in guessed:
+        guessed.append(l)
+        if l not in word:
+            tries -= 1
+
+    word_label.config(text=display())
+    tries_label.config(text="Tries: " + str(tries))
+    guessed_label.config(text="Guessed: " + " ".join(guessed))
+
+    if all(c in guessed for c in word):
+        result.config(text="You Win")
+        button.config(state="disabled")
+    elif tries == 0:
+        result.config(text="Lose: " + word)
+        button.config(state="disabled")
+
+def new_game():
+    global word, guessed, tries
+    word = random.choice(words)
+    guessed = []
+    tries = 6
+
+    word_label.config(text=display())
+    tries_label.config(text="Tries: 6")
+    guessed_label.config(text="")
+    result.config(text="")
+    button.config(state="normal")
+
+root = tk.Tk()
+
+root.geometry("650x600")
+
+word_label = tk.Label(root, font=("Arial", 20))
+word_label.pack()
+
+tries_label = tk.Label(root)
+tries_label.pack()
+
+guessed_label = tk.Label(root)
+guessed_label.pack()
+
+entry = tk.Entry(root)
+entry.pack()
+
+button = tk.Button(root, text="Guess", command=guess)
+button.pack()
+
+restart = tk.Button(root, text="Restart", command=new_game)
+restart.pack()
+
+result = tk.Label(root)
+result.pack()
+
+new_game()
+
+root.mainloop()
